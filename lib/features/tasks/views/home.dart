@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_learning/features/tasks/view_models/list_controller.dart';
 import 'package:flutter_learning/features/tasks/views/widgets/banner.dart';
 import 'package:flutter_learning/features/tasks/views/widgets/item_list.dart';
@@ -27,9 +28,9 @@ class KitchenListView extends StatelessWidget {
                 },
               ),
             ),
-            SizedBox(height: 16),
+            SliverToBoxAdapter(child: SizedBox(height: 16)),
             SliverToBoxAdapter(child: AddItemWidget()),
-            SliverToBoxAdapter(child: ItemLists()),
+            ItemLists(),
           ],
         ),
       ),

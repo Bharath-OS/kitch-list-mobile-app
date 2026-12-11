@@ -12,26 +12,23 @@ class ItemLists extends ConsumerWidget {
   Widget build(BuildContext context, ref) {
     final kitchenListStateRef = ref.watch(listRef);
 
-    return Expanded(
-      child: ListView(
-        physics: BouncingScrollPhysics(),
-        children: [
-          SizedBox(height: 20,),
-          Visibility(
-            visible: kitchenListStateRef.itemsNeedToBuy.isNotEmpty,
-            child: _NeedsBuyItemListSectionWidget(
-              needToBuyItemsList: kitchenListStateRef.itemsNeedToBuy,
-            ),
+    return SliverList.list(
+      children: [
+        SizedBox(height: 20),
+        Visibility(
+          visible: kitchenListStateRef.itemsNeedToBuy.isNotEmpty,
+          child: _NeedsBuyItemListSectionWidget(
+            needToBuyItemsList: kitchenListStateRef.itemsNeedToBuy,
           ),
-          SizedBox(height: 20),
-          Visibility(
-            visible: kitchenListStateRef.itemsAlreadyBought.isNotEmpty,
-            child: _BoughtItemsListSectionWidget(
-              boughtItemList: kitchenListStateRef.itemsAlreadyBought,
-            ),
+        ),
+        SizedBox(height: 20),
+        Visibility(
+          visible: kitchenListStateRef.itemsAlreadyBought.isNotEmpty,
+          child: _BoughtItemsListSectionWidget(
+            boughtItemList: kitchenListStateRef.itemsAlreadyBought,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -45,7 +42,7 @@ class _NeedsBuyItemListSectionWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Need to Buy',style: AppTextStyles.listTitleText,),
+        Text('Need to Buy', style: AppTextStyles.listTitleText),
         ...needToBuyItemsList.map((item) => ListTileWidget(listItem: item)),
       ],
     );
@@ -61,7 +58,7 @@ class _BoughtItemsListSectionWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Purchased',style: AppTextStyles.listTitleText,),
+        Text('Purchased', style: AppTextStyles.listTitleText),
         ...boughtItemList.map((item) => ListTileWidget(listItem: item)),
       ],
     );
