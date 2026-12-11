@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_learning/features/tasks/view_models/list_controller.dart';
 import 'package:flutter_learning/features/tasks/views/widgets/banner.dart';
 import 'package:flutter_learning/features/tasks/views/widgets/item_list.dart';
@@ -15,22 +14,26 @@ class KitchenListView extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 23),
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Consumer(
-                builder: (context, ref, _) {
-                  return Visibility(
-                    visible: ref.watch(listRef).itemsNeedToBuy.isNotEmpty,
-                    child: ListBanner(),
-                  );
-                },
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          children: [
+            Consumer(
+              builder: (context, ref, _) {
+                return Visibility(
+                  visible: ref.watch(listRef).itemsNeedToBuy.isNotEmpty,
+                  child: ListBanner(),
+                );
+              },
+            ),
+            const SizedBox(height: 16),
+            AddItemWidget(),
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  ItemLists(),
+                ],
               ),
             ),
-            SliverToBoxAdapter(child: SizedBox(height: 16)),
-            SliverToBoxAdapter(child: AddItemWidget()),
-            ItemLists(),
           ],
         ),
       ),

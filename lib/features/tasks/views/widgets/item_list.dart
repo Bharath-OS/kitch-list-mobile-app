@@ -12,22 +12,26 @@ class ItemLists extends ConsumerWidget {
   Widget build(BuildContext context, ref) {
     final kitchenListStateRef = ref.watch(listRef);
 
-    return SliverList.list(
-      children: [
-        SizedBox(height: 20),
-        Visibility(
-          visible: kitchenListStateRef.itemsNeedToBuy.isNotEmpty,
-          child: _NeedsBuyItemListSectionWidget(
+    return SliverMainAxisGroup(
+      slivers: [
+        const SliverToBoxAdapter(child: SizedBox(height: 20)),
+        if (kitchenListStateRef.itemsNeedToBuy.isNotEmpty) ...[
+          const SliverToBoxAdapter(
+            child: Text('Need to Buy', style: AppTextStyles.listTitleText),
+          ),
+          _NeedsBuyItemListSectionWidget(
             needToBuyItemsList: kitchenListStateRef.itemsNeedToBuy,
           ),
-        ),
-        SizedBox(height: 20),
-        Visibility(
-          visible: kitchenListStateRef.itemsAlreadyBought.isNotEmpty,
-          child: _BoughtItemsListSectionWidget(
+        ],
+        const SliverToBoxAdapter(child: SizedBox(height: 20)),
+        if (kitchenListStateRef.itemsAlreadyBought.isNotEmpty) ...[
+          SliverToBoxAdapter(
+            child: const Text('Purchased', style: AppTextStyles.listTitleText),
+          ),
+          _BoughtItemsListSectionWidget(
             boughtItemList: kitchenListStateRef.itemsAlreadyBought,
           ),
-        ),
+        ],
       ],
     );
   }
@@ -39,12 +43,11 @@ class _NeedsBuyItemListSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Need to Buy', style: AppTextStyles.listTitleText),
-        ...needToBuyItemsList.map((item) => ListTileWidget(listItem: item)),
-      ],
+    return SliverFixedExtentList.builder(
+      itemExtent: 70,
+      itemCount: needToBuyItemsList.length,
+      itemBuilder: (BuildContext context, int index) =>
+          ListTileWidget(listItem: needToBuyItemsList[index]),
     );
   }
 }
@@ -55,12 +58,11 @@ class _BoughtItemsListSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Purchased', style: AppTextStyles.listTitleText),
-        ...boughtItemList.map((item) => ListTileWidget(listItem: item)),
-      ],
+    return SliverFixedExtentList.builder(
+      itemCount: boughtItemList.length,
+      itemBuilder: ((ctx, index) =>
+          ListTileWidget(listItem: boughtItemList[index])),
+      itemExtent: 70,
     );
   }
 }

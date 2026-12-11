@@ -29,7 +29,7 @@ class _TaskTileWidgetState extends ConsumerState<ListTileWidget> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Consumer(
-              builder: (context,ref,_) {
+              builder: (context, ref, _) {
                 return Row(
                   children: [
                     Checkbox(
@@ -45,14 +45,21 @@ class _TaskTileWidgetState extends ConsumerState<ListTileWidget> {
                       children: [
                         Text(
                           widget.listItem.title,
-                          style: AppTextStyles.listTitleText,
+                          style: AppTextStyles.listTitleText.copyWith(
+                            decoration: widget.listItem.isCompleted
+                                ? TextDecoration.lineThrough
+                                : null,
+                            decorationThickness: 2.5,
+                            decorationColor: AppColors.warningColor,
+                            decorationStyle: TextDecorationStyle.wavy,
+                          ),
                         ),
                         Text('subtitle', style: AppTextStyles.listSubtitleText),
                       ],
                     ),
                   ],
                 );
-              }
+              },
             ),
             PopupMenuButton(
               onSelected: (value) {
