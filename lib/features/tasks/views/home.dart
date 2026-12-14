@@ -20,20 +20,16 @@ class KitchenListView extends StatelessWidget {
             Consumer(
               builder: (context, ref, _) {
                 return Visibility(
-                  visible: ref.watch(listRef).itemsNeedToBuy.isNotEmpty,
+                  visible:
+                      ref.watch(listRef).value?.itemsNeedToBuy.isNotEmpty ??
+                      false,
                   child: ListBanner(),
                 );
               },
             ),
             const SizedBox(height: 16),
             AddItemWidget(),
-            Expanded(
-              child: CustomScrollView(
-                slivers: [
-                  ItemLists(),
-                ],
-              ),
-            ),
+            Expanded(child: CustomScrollView(slivers: [ItemLists()])),
           ],
         ),
       ),

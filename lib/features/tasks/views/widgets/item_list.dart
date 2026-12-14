@@ -1,38 +1,53 @@
 import 'package:flutter_learning/core/themes/app_text_styles.dart';
 import 'package:flutter_learning/features/tasks/models/item_data_model.dart';
+import 'package:flutter_learning/features/tasks/models/kitchen_list_state.dart';
 import 'package:flutter_learning/features/tasks/view_models/list_controller.dart';
 import 'package:flutter_learning/features/tasks/views/widgets/list_tile_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ItemLists extends ConsumerWidget {
-  const new({super.key});
+  const ItemLists({super.key});
 
   @override
   Widget build(BuildContext context, ref) {
     final kitchenListStateRef = ref.watch(listRef);
-
-    return SliverMainAxisGroup(
-      slivers: [
-        const SliverToBoxAdapter(child: SizedBox(height: 20)),
-        if (kitchenListStateRef.itemsNeedToBuy.isNotEmpty) ...[
-          const SliverToBoxAdapter(
-            child: Text('Need to Buy', style: AppTextStyles.listTitleText),
-          ),
-          _NeedsBuyItemListSectionWidget(
-            needToBuyItemsList: kitchenListStateRef.itemsNeedToBuy,
-          ),
-        ],
-        const SliverToBoxAdapter(child: SizedBox(height: 20)),
-        if (kitchenListStateRef.itemsAlreadyBought.isNotEmpty) ...[
-          SliverToBoxAdapter(
-            child: const Text('Purchased', style: AppTextStyles.listTitleText),
-          ),
-          _BoughtItemsListSectionWidget(
-            boughtItemList: kitchenListStateRef.itemsAlreadyBought,
-          ),
-        ],
-      ],
+    return kitchenListStateRef.when(
+      data: (KitchenListState data) {
+        return SliverMainAxisGroup(
+          slivers: [
+            const SliverToBoxAdapter(child: SizedBox(height: 20)),
+            if (data.itemsNeedToBuy.isNotEmpty) ...[
+              const SliverToBoxAdapter(
+                child: Text('Need to Buy', style: AppTextStyles.listTitleText),
+              ),
+              _NeedsBuyItemListSectionWidget(
+                needToBuyItemsList: data.itemsNeedToBuy,
+              ),
+            ],
+            const SliverToBoxAdapter(child: SizedBox(height: 20)),
+            if (data.itemsAlreadyBought.isNotEmpty) ...[
+              SliverToBoxAdapter(
+                child: const Text(
+                  'Purchased',
+                  style: AppTextStyles.listTitleText,
+                ),
+              ),
+              _BoughtItemsListSectionWidget(
+                boughtItemList: data.itemsAlreadyBought,
+              ),
+            ],
+          ],
+        );
+      },
+      error: (Object error, StackTrace stackTrace) {
+        return SliverToBoxAdapter(child: Center(child: Text(error.toString())));
+      },
+      loading: () {
+        return SliverToBoxAdapter(
+          child: Center(child: CircularProgressIndicator()),
+        );
+      },
     );
   }
 }

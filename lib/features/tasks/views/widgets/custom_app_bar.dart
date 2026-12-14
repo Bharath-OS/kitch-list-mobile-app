@@ -3,7 +3,7 @@ import 'package:flutter_learning/core/themes/colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const new({super.key});
+  const CustomAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {

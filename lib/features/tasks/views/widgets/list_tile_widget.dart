@@ -2,6 +2,7 @@ import 'package:flutter_learning/core/themes/app_text_styles.dart';
 import 'package:flutter_learning/core/themes/colors.dart';
 import 'package:flutter_learning/features/tasks/models/item_data_model.dart';
 import 'package:flutter_learning/features/tasks/view_models/list_controller.dart';
+import 'package:flutter_learning/features/tasks/views/widgets/edit_item_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,6 +43,7 @@ class _TaskTileWidgetState extends ConsumerState<ListTileWidget> {
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           widget.listItem.title,
@@ -54,7 +56,7 @@ class _TaskTileWidgetState extends ConsumerState<ListTileWidget> {
                             decorationStyle: TextDecorationStyle.wavy,
                           ),
                         ),
-                        Text('subtitle', style: AppTextStyles.listSubtitleText),
+                        // Text('subtitle', style: AppTextStyles.listSubtitleText),
                       ],
                     ),
                   ],
@@ -65,7 +67,7 @@ class _TaskTileWidgetState extends ConsumerState<ListTileWidget> {
               onSelected: (value) {
                 switch (value) {
                   case 'edit':
-                    print('Editing the list');
+                    EditItemWidget.showEditDialog(context, widget.listItem);
                     break;
                   case 'delete':
                     ref

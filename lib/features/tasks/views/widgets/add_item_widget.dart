@@ -51,11 +51,11 @@ class AddItemWidget extends ConsumerWidget {
               ),
             ),
             GestureDetector(
-              onTap: () {
+              onTap: () async {
                 final String listTitle = controller.text.trim();
                 if (listTitle.isEmpty) {
                   return;
-                } else if (ref
+                } else if (await ref
                     .read(listRef.notifier)
                     .doesItemAlreadyExists(listTitle)) {
                   ScaffoldMessenger.of(context).showSnackBar(

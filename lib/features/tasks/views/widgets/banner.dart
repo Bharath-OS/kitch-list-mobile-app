@@ -1,4 +1,5 @@
 import 'package:flutter_learning/core/themes/colors.dart';
+import 'package:flutter_learning/features/tasks/models/kitchen_list_state.dart';
 import 'package:flutter_learning/features/tasks/view_models/list_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,11 +9,17 @@ class ListBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, ref) {
+    late final int countOfItemsNeedsToBuy;
+    late final int countOfItemsAlreadyBought;
     final kitchenListStateRef = ref.watch(listRef);
-    final int countOfItemsNeedsToBuy =
-        kitchenListStateRef.itemsNeedToBuy.length;
-    final int countOfItemsAlreadyBought =
-        kitchenListStateRef.itemsAlreadyBought.length;
+    kitchenListStateRef.when(
+      data: (KitchenListState data) {
+        countOfItemsNeedsToBuy = data.itemsNeedToBuy.length;
+        countOfItemsAlreadyBought = data.itemsAlreadyBought.length;
+      },
+      error: (Object error, StackTrace stackTrace) {},
+      loading: () {},
+    );
 
     return Container(
       decoration: BoxDecoration(
